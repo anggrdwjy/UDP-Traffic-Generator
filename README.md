@@ -6,8 +6,33 @@
 <img src="udp-traffic-gen2.png">
 </p>
 
+#### News Update
 
-#### Quick Start
+Update UDP Traffic Generator version 2: now supports dual-stack IPv4 + IPv6
+
+```
+chmod +x udp-traffic-generator-v2.py
+
+# IPv4 - auto detect
+python3 udp-traffic-generator-v2.py -t 192.168.1.10 -p 5001 -r 100 -d 10
+
+# IPv6 - auto detect
+python3 udp-traffic-generator-v2.py -t 2001:db8::10 -p 5001 -r 100 -d 10
+python3 udp-traffic-generator-v2.py -t "[2001:db8::10]" -p 5001 -r 100 -d 10
+
+# IPv6 link-local
+python3 udp-traffic-generator-v2.py -t fe80::1%eth0 -p 5001 -r 50 -d 10 --tclass 184
+python3 udp-traffic-generator-v2.py -t fe80::1 -p 5001 -r 50 -d 10 --interface eth0
+
+# Hostname + force family
+python3 udp-traffic-generator-v2.py -t router.lab -p 5001 -r 50 -d 10 --family ipv6
+python3 udp-traffic-generator-v2.py -t router.lab -p 5001 -r 50 -d 10 --family ipv4
+
+# QoS EF + Flow Label (IPv6)
+python3 udp-traffic-generator-v2.py -t 2001:db8::10 -p 5001 -r 50 -d 10 --tos 184 --flow-label 12345 --source 2001:db8::20
+```
+
+#### Quick Start Version 1
 ```
 chmod +x udp-traffic-generator.py
 
