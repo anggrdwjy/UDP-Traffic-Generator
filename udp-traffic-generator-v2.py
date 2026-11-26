@@ -1,21 +1,4 @@
 #!/usr/bin/env python3
-"""
-UDP Traffic Generator - Dual-Stack (IPv4 + IPv6)
-One-way UDP traffic generator for lab / local network testing.
-Auto-detects IPv4 / IPv6 from target, or force with --family.
-
-Usage examples:
-  # Auto-detect - IPv4
-  python3 udp-traffic-generator-dualstack.py -t 192.168.1.10 -p 5001 -r 100 -d 10
-  # Auto-detect - IPv6
-  python3 udp-traffic-generator-dualstack.py -t 2001:db8::10 -p 5001 -r 100 -d 10
-  python3 udp-traffic-generator-dualstack.py -t "[2001:db8::10]" -p 5001 --flood -d 30 --csv-file traffic.csv
-  # Link-local IPv6
-  python3 udp-traffic-generator-dualstack.py -t fe80::1%eth0 -p 5001 -r 50 -d 10 --tclass 184
-  # Force family
-  python3 udp-traffic-generator-dualstack.py -t example.local -p 5001 -r 50 -d 10 --family ipv6
-  python3 udp-traffic-generator-dualstack.py -t example.local -p 5001 -r 50 -d 10 --family ipv4
-"""
 
 import argparse
 import csv
